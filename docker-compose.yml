@@ -1,0 +1,13 @@
+services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: oracle-sqld
+    ports:
+      - "1521:1521"   # Oracle 기본 포트
+    environment:
+      ORACLE_PASSWORD: oracle   # SYS, SYSTEM 계정 비밀번호
+      APP_USER: study           # 학습용 계정
+      APP_USER_PASSWORD: study1234
+    volumes:
+      - ./oracle/init:/container-entrypoint-initdb.d
+    restart: unless-stopped
